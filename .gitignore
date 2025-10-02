@@ -1,0 +1,8 @@
+
+# Gitignore virtual environment
+.env/
+*/.env/
+
+# Gitignore Python cache files
+__pycache__/
+*.pyc
