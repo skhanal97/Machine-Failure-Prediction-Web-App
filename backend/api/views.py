@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request, session 
+from flask import Blueprint, jsonify, request
 from joblib import load
 import numpy as np
 import pandas as pd
@@ -32,6 +32,7 @@ def input_params():
 
     # Converting the numpy array into pandas data frame, which is required by the .joblib model
     input= pd.DataFrame(input, columns= ['Air_temperature_K', 'Process_temperature_K', 'Rotational_speed_rpm', 'Torque_Nm', 'Tool_wear_in_minutes', 'Type_H', 'Type_L', 'Type_M'])
+    print("🔹 Received data:", input) # temporary for testing only
 
     current_dir = os.path.dirname(__file__)
     model_path = os.path.join(current_dir, 'final_model.joblib')
@@ -50,18 +51,10 @@ def input_params():
         prediction_display= 'FAILURE ' + '(' + failure_percent + "% confidence)"
         prediction= [prediction_display, 'red']
         #print("prediction is: ", failure_percent) 
-    session['prediction']= prediction # store the results as a session variable so that "/results" end point can access it where it will send the results to he REACT app (frontend)
-    return 'Done', 201
+    
+    print("🔹 prediction is:", prediction) # temporary for testing only
 
-
-@main.route('/results')
-def results():
-
-    prediction_val= session.get('prediction') #extract results stored as a session variable in "/input_params" endpoint
-    #print(prediction_val)
-    if session:
-        session.pop('prediction') # empties the data in the session variable for future predictions to be stored
-    return jsonify(prediction_val) # Returns prediction as a JSON response which is sent to the REACT app
+    return jsonify(prediction)
 
 
 

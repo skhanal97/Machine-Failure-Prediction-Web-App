@@ -22,7 +22,7 @@ const InputForm = () =>{
             event.preventDefault(); 
             setIsLoading(true);
             const params= {airTemp, processTemp, rotSpeed, torque, toolWear, productType};
-            const response= await fetch('/input_params', {
+            const response= await fetch('https://machine-failure-backend-c3ac5eaefe34.herokuapp.com/input_params', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -34,14 +34,10 @@ const InputForm = () =>{
                 setTextData("");
                
             }
-            fetch('/results')
-                .then(response => response.json())
-                .then(data => {
-                    setIsLoading(false);
-                    setTextData(data[0]);
-                    setColorInfo(data[1]); 
-                    }
-                );
+            const data = await response.json();     
+            setIsLoading(false);
+            setTextData(data[0]);
+            setColorInfo(data[1]); 
         }}>
             <div className="form-field">
                 <label htmlFor="AirTemperature">Air Temperature:</label><br/>
